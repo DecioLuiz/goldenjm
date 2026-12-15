@@ -25,9 +25,15 @@ builder.Services.AddAuthentication(options =>
     })
     .AddIdentityCookies();
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+// A connection string NÃO fica no appsettings.json (contém senha).
+// Desenvolvimento: User Secrets (dotnet user-secrets). Produção: variável de ambiente
+// ConnectionStrings__DefaultConnection ou um cofre de segredos.
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException(
+        "Connection string 'DefaultConnection' não configurada. Em desenvolvimento, defina-a com " +
+        "'dotnet user-secrets set \"ConnectionStrings:DefaultConnection\" \"...\" --project GoldenJM/GoldenJM'.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString));
+    options.UseNpgsql(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddIdentityCore<ApplicationUser>(options =>

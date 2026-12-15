@@ -1,0 +1,28 @@
+# Banco de dados PostgreSQL para DESENVOLVIMENTO local.
+# Uso:  docker compose up -d      (sobe o banco em segundo plano)
+#       docker compose down       (para o banco; os dados continuam no volume)
+#
+# As credenciais vêm do arquivo .env (fora do git). Copie .env.example para .env
+# e defina uma senha forte.
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: goldenjm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?defina POSTGRES_DB no .env}
+      POSTGRES_USER: ${POSTGRES_USER:?defina POSTGRES_USER no .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    ports:
+      # Publicado apenas em 127.0.0.1: o banco não fica acessível por outras máquinas da rede.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - goldenjm-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  goldenjm-pgdata:
