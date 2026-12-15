@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GoldenJM/GoldenJM.Client/GoldenJM.Client.csproj" />
+  <Project Path="GoldenJM/GoldenJM/GoldenJM.csproj" />
+</Solution>

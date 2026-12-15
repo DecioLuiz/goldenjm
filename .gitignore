@@ -55,3 +55,71 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# ==============================================================
+# SEGURANÇA: segredos, chaves de API e credenciais
+# Nunca versionar. Em desenvolvimento use User Secrets
+# (dotnet user-secrets); em produção, variáveis de ambiente
+# ou um cofre (ex.: Azure Key Vault).
+# ==============================================================
+
+# Variáveis de ambiente (mantém apenas o modelo sem valores)
+.env
+.env.*
+*.env
+!.env.example
+!.env.template
+
+# appsettings locais com valores reais (appsettings.json base continua versionado, sem segredos)
+appsettings.Local.json
+appsettings.*.Local.json
+appsettings.Secrets.json
+appsettings.*.Secrets.json
+appsettings.Production.json
+appsettings.Staging.json
+
+# Arquivos de segredos genéricos
+secrets.json
+secrets.*.json
+*.secrets.json
+**/[Ss]ecrets/
+credentials.json
+*.credentials.json
+client_secret*.json
+service-account*.json
+
+# Certificados e chaves privadas
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+*.jks
+*.snk
+
+# Perfis de publicação (podem conter senhas de deploy)
+*.pubxml
+*.pubxml.user
+*.publishsettings
+*.azurePubxml
+PublishScripts/
+
+# Bancos de dados locais (podem conter dados de usuários/hashes)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+
+# ==============================================================
+# Visual Studio (arquivos por usuário/IDE)
+# ==============================================================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
