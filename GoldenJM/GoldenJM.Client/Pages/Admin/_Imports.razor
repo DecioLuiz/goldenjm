@@ -1,0 +1,6 @@
+@* Vale para TODAS as páginas dentro de Pages/Admin:
+   - usam o layout do painel (menu lateral);
+   - exigem usuário logado com o papel Admin.
+   Toda página nova do painel deve ser criada nesta pasta, com rota começando em /admin. *@
+@layout AdminLayout
+@attribute [Authorize(Roles = AppRoles.Admin)]

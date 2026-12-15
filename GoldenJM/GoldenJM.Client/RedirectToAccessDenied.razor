@@ -1,0 +1,10 @@
+@* Usado quando o usuário está logado, mas não tem permissão para a página.
+   (Mandar para o login nesse caso criaria um ciclo de redirecionamentos.) *@
+@inject NavigationManager NavigationManager
+
+@code {
+    protected override void OnInitialized()
+    {
+        NavigationManager.NavigateTo("Account/AccessDenied", forceLoad: true);
+    }
+}

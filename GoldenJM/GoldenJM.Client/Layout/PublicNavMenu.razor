@@ -1,0 +1,28 @@
+@* Barra de navegação do site público.
+   O menu "hambúrguer" do celular funciona só com CSS (checkbox), sem JavaScript,
+   para funcionar também nas páginas de login, que não são interativas. *@
+
+<header class="public-header">
+    <nav class="container public-nav" aria-label="Navegação principal">
+        <a class="brand" href="">GoldenJM</a>
+
+        <input type="checkbox" id="public-nav-toggle" class="nav-toggle" />
+        <label for="public-nav-toggle" class="nav-toggle-label" title="Menu">
+            <span></span>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <AuthorizeView Roles="@AppRoles.Admin">
+                <Authorized>
+                    <li><a class="btn btn-primary btn-sm px-3" href="admin">Painel</a></li>
+                </Authorized>
+                <NotAuthorized>
+                    <li><a class="btn btn-primary btn-sm px-3" href="Account/Login">Login</a></li>
+                </NotAuthorized>
+            </AuthorizeView>
+        </ul>
+    </nav>
+</header>

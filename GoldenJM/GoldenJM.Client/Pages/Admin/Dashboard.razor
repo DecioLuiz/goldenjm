@@ -1,0 +1,9 @@
+@page "/admin"
+
+<PageTitle>Painel · GoldenJM</PageTitle>
+
+<h1>Painel administrativo</h1>
+
+<AuthorizeView>
+    <p>Olá, @context.User.Identity?.Name! Bem-vindo ao painel do GoldenJM.</p>
+</AuthorizeView>

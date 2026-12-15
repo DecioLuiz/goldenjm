@@ -1,7 +1,7 @@
 using Bunit;
-using GoldenJM.Client.Pages;
+using GoldenJM.Client.Pages.Admin;
 
-namespace GoldenJM.Tests.Client.Pages;
+namespace GoldenJM.Tests.Client.Pages.Admin;
 
 // Testes do componente Counter.razor (projeto GoldenJM.Client).
 //

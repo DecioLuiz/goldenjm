@@ -53,9 +53,6 @@
                         <a href="Account/ForgotPassword">Forgot your password?</a>
                     </p>
                     <p>
-                        <a href="@(NavigationManager.GetUriWithQueryParameters("Account/Register", new Dictionary<string, object?> { ["ReturnUrl"] = ReturnUrl }))">Register as a new user</a>
-                    </p>
-                    <p>
                         <a href="Account/ResendEmailConfirmation">Resend email confirmation</a>
                     </p>
                 </div>
@@ -87,6 +84,9 @@
     protected override async Task OnInitializedAsync()
     {
         Input ??= new();
+
+        // Sem destino informado, quem faz login vai para o painel (e não para o site público).
+        ReturnUrl ??= "admin";
 
         editContext = new EditContext(Input);
 

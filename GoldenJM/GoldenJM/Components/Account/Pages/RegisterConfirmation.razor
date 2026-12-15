@@ -1,4 +1,8 @@
 ﻿@page "/Account/RegisterConfirmation"
+@layout GoldenJM.Client.Layout.AdminLayout
+@* SEGURANÇA: enquanto não houver envio real de e-mail, esta página exibe o link de
+   confirmação de QUALQUER conta não confirmada a partir do e-mail. Por isso, só admins. *@
+@attribute [Authorize(Roles = AppRoles.Admin)]
 
 @using System.Text
 @using Microsoft.AspNetCore.Identity
