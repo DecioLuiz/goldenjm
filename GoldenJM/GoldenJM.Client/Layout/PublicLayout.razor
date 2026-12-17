@@ -1,18 +1,17 @@
 @inherits LayoutComponentBase
 
-@* Layout do SITE PÚBLICO: barra de navegação no topo + conteúdo. *@
+@* Layout das páginas COMUNS do site público (login, esqueci a senha, página não encontrada...).
+   A home usa o HomeLayout, que tem a abertura de ponta a ponta. *@
 
-<PublicNavMenu />
+<div class="publico">
+    <PublicNavMenu />
 
-<main class="public-main">
-    @Body
-</main>
+    <main class="publico-pagina contem">
+        @Body
+    </main>
 
-<footer class="public-footer">
-    <div class="container">
-        &copy; @DateTime.Now.Year GoldenJM
-    </div>
-</footer>
+    <PublicFooter />
+</div>
 
 <div id="blazor-error-ui" data-nosnippet>
     Ocorreu um erro inesperado.

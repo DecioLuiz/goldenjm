@@ -1,0 +1,16 @@
+.perguntas-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e8); align-items: start; }
+.pergunta { border-bottom: 1px solid var(--linha); }
+.pergunta:first-child { border-top: 1px solid var(--linha); }
+.pergunta summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--e5);
+    padding: var(--e5) 0; font-size: 18px; color: var(--texto);
+}
+.pergunta summary::-webkit-details-marker { display: none; }
+.pergunta summary::after { content: "+"; color: var(--texto-3); font-size: 22px; line-height: 1; transition: transform var(--rapido) var(--ease); }
+.pergunta[open] summary::after { transform: rotate(45deg); }
+.pergunta summary:hover { color: var(--acento); }
+.pergunta p { padding-bottom: var(--e5); margin: 0; max-width: 60ch; }
+
+@media (max-width: 900px) {
+    .perguntas-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e7); }
+}

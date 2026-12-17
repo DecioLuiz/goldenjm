@@ -1,0 +1,110 @@
+@using GoldenJM.Simulacoes
+@inject PedidoSimulacaoService Pedidos
+@inject NavigationManager Navigation
+@inject ILogger<PedirSimulacao> Logger
+
+@* FORMULÁRIO "Peça sua simulação grátis".
+   Envia para o PRÓPRIO GoldenJM (nada passa por serviços de terceiros):
+   - validação no servidor (regras em Simulacoes/PedidoSimulacaoForm.cs);
+   - token antiforgery automático do EditForm (bloqueia envios forjados por outros sites);
+   - campo "pote de mel" escondido contra robôs;
+   - limite de envios por IP (configurado no Program.cs).
+   action="#contato": depois do envio, o navegador volta direto para esta seção. *@
+
+<section id="contato" class="secao faixa faixa--clara">
+    <div class="contem visita-grade">
+        <div class="visita-dados" data-revelar>
+            <h2>Peça sua simulação grátis</h2>
+            <p>Diga o que precisa e a Golden responde pelo WhatsApp com parcela, taxa e prazo. Sem custo e sem compromisso.</p>
+            <div class="acoes">
+                <a class="botao" href="@SitePublico.WhatsAppLink()" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            </div>
+        </div>
+
+        @if (Enviado)
+        {
+            <div class="form form--enviado" role="status">
+                <h3>Recebemos seu pedido</h3>
+                <p>A Golden responde pelo WhatsApp com a parcela, a taxa e o prazo.</p>
+                <a class="link" href="#contato">Enviar outro pedido</a>
+            </div>
+        }
+        else
+        {
+            <EditForm Model="Input" FormName="pedido-simulacao" OnValidSubmit="EnviarAsync" method="post" action="#contato" class="form">
+                <DataAnnotationsValidator />
+
+                <div class="campo">
+                    <label for="f-nome">Nome</label>
+                    <InputText id="f-nome" @bind-Value="Input.Nome" autocomplete="name" required maxlength="@PedidoSimulacaoForm.NomeMaximo" />
+                    <ValidationMessage For="() => Input.Nome" />
+                </div>
+                <div class="campo">
+                    <label for="f-tel">WhatsApp</label>
+                    <InputText id="f-tel" type="tel" @bind-Value="Input.Telefone" autocomplete="tel" inputmode="tel" required maxlength="20" />
+                    <ValidationMessage For="() => Input.Telefone" />
+                </div>
+                <div class="campo campo--inteiro">
+                    <label for="f-servico">Serviço</label>
+                    <InputSelect id="f-servico" @bind-Value="Input.Servico">
+                        @foreach (var servico in PedidoSimulacaoForm.ServicosPermitidos)
+                        {
+                            <option value="@servico">@servico</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage For="() => Input.Servico" />
+                </div>
+                <div class="campo campo--inteiro">
+                    <label for="f-email">E-mail (opcional)</label>
+                    <InputText id="f-email" type="email" @bind-Value="Input.Email" autocomplete="email" maxlength="@PedidoSimulacaoForm.EmailMaximo" />
+                    <ValidationMessage For="() => Input.Email" />
+                </div>
+                <div class="campo campo--inteiro">
+                    <label for="f-msg">O que você precisa: valor, prazo, para quê</label>
+                    <InputTextArea id="f-msg" @bind-Value="Input.Mensagem" rows="4" maxlength="@PedidoSimulacaoForm.MensagemMaximo" />
+                    <ValidationMessage For="() => Input.Mensagem" />
+                </div>
+
+                @* Pote de mel: escondido de pessoas; robôs costumam preencher todos os campos. *@
+                <div class="pote" aria-hidden="true">
+                    <label for="f-site">Não preencha este campo</label>
+                    <InputText id="f-site" @bind-Value="Input.Site" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <button type="submit" class="botao campo--inteiro">Quero minha simulação</button>
+                <p class="form-aviso campo--inteiro">Seus dados são usados só para responder a este pedido.</p>
+            </EditForm>
+        }
+    </div>
+</section>
+
+@code {
+    /// <summary>true depois de um envio bem-sucedido (a home recebe ?simulacao=enviada).</summary>
+    [Parameter]
+    public bool Enviado { get; set; }
+
+    [SupplyParameterFromForm(FormName = "pedido-simulacao")]
+    private PedidoSimulacaoForm Input { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        Input ??= new();
+    }
+
+    private async Task EnviarAsync()
+    {
+        if (Input.PareceRobo)
+        {
+            // Não avisamos o robô: ele "vê" sucesso, mas nada é salvo.
+            Logger.LogWarning("Pedido de simulação descartado: campo anti-robô preenchido.");
+        }
+        else
+        {
+            await Pedidos.RegistrarAsync(Input);
+            Logger.LogInformation("Novo pedido de simulação recebido.");
+        }
+
+        // Redireciona após o envio (padrão Post/Redirect/Get): atualizar a página não reenvia o pedido.
+        Navigation.NavigateTo("?simulacao=enviada#contato");
+    }
+}

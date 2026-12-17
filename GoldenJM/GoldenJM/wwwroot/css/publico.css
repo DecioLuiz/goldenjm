@@ -1,0 +1,153 @@
+/* ==========================================================================
+   SITE PÚBLICO — estilos globais (tokens, base, botões, seções).
+   Tudo aqui vale só dentro de .publico (definido nos layouts públicos), para
+   não interferir no painel administrativo, que usa o Bootstrap.
+   Estilos de cada parte ficam no .razor.css do componente correspondente.
+   ========================================================================== */
+
+/* ── Fontes (servidas localmente) ─────────────────────────────────────── */
+@font-face {
+  font-family: "Albert Sans"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/albert-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Albert Sans"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/albert-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/ibm-plex-mono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ── Tokens: toda cor e toda fonte passam por aqui ────────────────────── */
+:root {
+  /* Rampa de neutros do mundo da loja: papel de contrato, grafite do logo */
+  --fundo: #f6f3ea;          /* off-white de papel */
+  --superficie: #eeeadf;
+  --superficie-2: #e5e0d3;
+  --texto: #373435;          /* o grafite do próprio logo */
+  --texto-2: #5b5856;        /* texto secundário (6,4:1 sobre o fundo) */
+  --texto-3: #716e6a;        /* texto apagado (4,5:1) */
+  --linha: rgb(55 52 53 / 0.12);
+  --linha-forte: rgb(55 52 53 / 0.28);
+  --cinza-marca: #9b9b9b;    /* cinza do logo: só em linhas e detalhes, nunca em texto */
+
+  /* Um acento: o amarelo da marca. Texto em cima dele é grafite (7,7:1) */
+  --acento: #f9c426;
+  --acento-texto: #373435;
+  --filme: #e2c256;          /* amarelo do fundo do vídeo: palco e faixa */
+  --filme-base: #dcbf60;     /* amarelo da base dos quadros: costura o fim do filme com a página */
+  --foco: #373435;
+  --erro: #a1251b;
+
+  /* WhatsApp: verde escurecido para o ícone claro ter contraste */
+  --whats: #1b8a4c;
+  --whats-hover: #17783f;
+  --whats-icone: #f4fbf6;
+
+  /* Preciso, técnico, calmo: uma família só, e números em mono */
+  --fonte-titulo: "Albert Sans", "Segoe UI", sans-serif;
+  --fonte-texto: "Albert Sans", "Segoe UI", sans-serif;
+  --fonte-numero: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Escala de 4px */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px;
+  --e6: 32px; --e7: 48px; --e8: 64px; --e9: 96px; --e10: 128px;
+
+  --raio: 10px;
+  --raio-foto: 2px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --largura: 1280px;
+  --secao-y: clamp(72px, 10vh, 120px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --rapido: 160ms;
+  --medio: 600ms;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html:has(.publico) { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 80px; }
+body:has(.publico) { background: var(--fundo); }
+
+.publico {
+  min-height: 100svh;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 clamp(16px, 1.05vw, 18px)/1.6 var(--fonte-texto);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+.publico img { max-width: 100%; display: block; }
+.publico a { color: inherit; }
+.publico h1, .publico h2, .publico h3 {
+  font-family: var(--fonte-titulo); font-weight: 500; line-height: 1.08; margin: 0 0 var(--e5);
+  text-wrap: balance; overflow-wrap: break-word; min-width: 0; color: var(--texto);
+}
+.publico h1 { font-size: clamp(36px, 3.9vw, 60px); letter-spacing: -0.02em; line-height: 1.04; }
+.publico h2 { font-size: clamp(30px, 3.4vw, 52px); letter-spacing: -0.015em; }
+.publico h3 { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.25; margin-bottom: var(--e2); }
+.publico p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
+.publico :focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; transition: none; }
+/* O Blazor foca o título ao trocar de página (acessibilidade); sem contorno nesse caso, como no painel */
+.publico h1:focus, .publico h1:focus-visible { outline: none; }
+
+.contem { width: 100%; max-width: var(--largura); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Páginas comuns do site (login, esqueci a senha, não encontrada): espaço para o topo fixo */
+.publico-pagina { padding-top: clamp(104px, 14vh, 144px); padding-bottom: var(--secao-y); min-height: 70svh; }
+
+/* ── Botões e links ───────────────────────────────────────────────────── */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
+  min-height: 48px; padding: var(--e3) var(--e5);
+  font: 500 16px/1.2 var(--fonte-texto); text-decoration: none; cursor: pointer;
+  color: var(--acento-texto); background: var(--acento);
+  border: 1px solid transparent; border-radius: var(--raio);
+  transition: background-color var(--rapido) var(--ease), transform var(--rapido) var(--ease), border-color var(--rapido) var(--ease);
+}
+.botao:hover { background: color-mix(in srgb, var(--acento) 86%, var(--texto)); }
+.botao:active { transform: scale(0.98); }
+.botao:disabled, .botao[aria-disabled="true"] {
+  background: var(--superficie-2); color: var(--texto-3); border-color: var(--linha); cursor: not-allowed; transform: none;
+}
+.botao--secundario { background: transparent; color: var(--texto); border-color: var(--linha-forte); }
+.botao--secundario:hover { background: var(--superficie); }
+.link {
+  color: var(--texto); text-decoration: underline; text-decoration-color: var(--linha-forte);
+  text-underline-offset: 0.25em; transition: text-decoration-color var(--rapido) var(--ease);
+}
+.link:hover { text-decoration-color: var(--acento); }
+.acoes { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; }
+
+/* Assinatura: números em fonte mono */
+.numero { font-family: var(--fonte-numero); font-size: 0.92em; }
+
+/* Telas de conta (login etc.) usam Bootstrap: ajusta o botão principal à paleta Golden */
+.publico .btn-primary { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+.publico .btn-primary:hover, .publico .btn-primary:focus { background: color-mix(in srgb, var(--acento) 86%, var(--texto)); border-color: transparent; color: var(--acento-texto); }
+.publico-pagina a:not(.btn) { color: var(--texto); text-decoration-color: var(--linha-forte); text-underline-offset: 0.25em; }
+
+/* ── Seções (base comum a todas as seções da home) ────────────────────── */
+.secao { padding-block: var(--secao-y); position: relative; }
+.secao:not(.faixa):not(.secao--ponte) + .secao:not(.faixa) { border-top: 1px solid var(--linha); }
+.secao h2 { max-width: 18ch; }
+.faixa--amarela { background: var(--filme); }
+.faixa--clara { background: var(--superficie); }
+
+/* Entrada discreta das seções ao rolar (o JS adiciona .visto uma vez) */
+.js [data-revelar] { opacity: 0; transform: translateY(12px);
+  transition: opacity var(--medio) var(--ease), transform var(--medio) var(--ease); }
+.js [data-revelar].visto { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .publico *, .publico *::before, .publico *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js [data-revelar] { opacity: 1; transform: none; }
+}

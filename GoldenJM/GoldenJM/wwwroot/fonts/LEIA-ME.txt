@@ -1,0 +1,8 @@
+Fontes servidas pelo próprio site (sem chamar o Google Fonts no navegador do visitante,
+o que evita enviar o IP dos visitantes a terceiros — LGPD).
+
+- Albert Sans (fonte variável, pesos 400 e 500) — SIL Open Font License 1.1
+- IBM Plex Mono 400 — SIL Open Font License 1.1
+
+Arquivos baixados de fonts.gstatic.com (subconjuntos latin e latin-ext).
+Licença: https://openfontlicense.org

@@ -1,0 +1,30 @@
+@* Lista de serviços: título fixo à esquerda, linhas à direita. *@
+
+<section id="servicos" class="secao">
+    <div class="contem lista-grade">
+        <div class="lista-cabeca" data-revelar>
+            <h2>Seis serviços num balcão só</h2>
+            <p>Você diz o que quer conquistar, e a Golden busca a condição entre as instituições parceiras.</p>
+        </div>
+        <div data-revelar>
+            <ul class="itens">
+                @foreach (var (titulo, descricao) in itens)
+                {
+                    <li class="item"><h3>@titulo</h3><p>@descricao</p></li>
+                }
+            </ul>
+        </div>
+    </div>
+</section>
+
+@code {
+    private static readonly (string Titulo, string Descricao)[] itens =
+    [
+        ("Empréstimo consignado", "Parcela descontada direto do salário ou do benefício, com taxa menor que a do crédito pessoal."),
+        ("Antecipação do FGTS", "O saldo do saque-aniversário agora, na sua conta em até 24h após a aprovação, via Pix."),
+        ("Financiamento e refinanciamento de veículos", "Financie o carro ou a moto. Ou use o seu veículo quitado para conseguir crédito, e continue rodando com ele."),
+        ("Seguros e consórcios", "Seguro auto com coberturas do seu jeito e assistência 24 horas. Consórcio para planejar o próximo veículo."),
+        ("Consórcio imobiliário", "Parcelas acessíveis para planejar a casa própria, sem os juros de um financiamento."),
+        ("Renegociação de dívidas", "Saia do aperto com um plano de pagamento que dá para cumprir."),
+    ];
+}

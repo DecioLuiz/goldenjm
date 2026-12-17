@@ -1,94 +1,38 @@
-.public-header {
-    background: #fff;
-    border-bottom: 1px solid #e5e5e5;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+.topo {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    display: flex; align-items: center; gap: var(--e6);
+    padding: var(--e4) var(--gutter);
+    border-bottom: 1px solid transparent;
+    transition: background-color var(--medio) var(--ease), border-color var(--medio) var(--ease);
 }
+.topo.rolou { background: var(--fundo); border-color: var(--linha); }
 
-.public-nav {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    min-height: 4rem;
+.marca { text-decoration: none; display: flex; align-items: center; margin-right: auto; }
+.marca-logo { height: 36px; width: auto; }
+
+.menu { display: flex; gap: var(--e6); align-items: center; font-size: 15px; }
+.menu a { text-decoration: none; color: var(--texto-2); transition: color var(--rapido) var(--ease); }
+.menu a:hover { color: var(--texto); }
+/* Login/Painel: separado das seções por uma linha discreta */
+.menu .menu-acesso { padding-left: var(--e6); border-left: 1px solid var(--linha-forte); }
+
+.botao--topo { min-height: 40px; padding: var(--e2) var(--e4); font-size: 15px; }
+/* Sobre o filme amarelo, o botão do topo fica grafite; com o topo sólido, volta ao amarelo */
+.topo:not(.rolou) .botao--topo { background: var(--texto); color: var(--fundo); }
+
+.menu-botao {
+    display: none; font: 500 15px/1 var(--fonte-texto); color: var(--texto); cursor: pointer;
+    background: transparent; border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: var(--e3) var(--e4);
 }
+.menu-botao:active { transform: scale(0.98); }
 
-.brand {
-    color: #212529;
-    font-size: 1.35rem;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.nav-links {
-    align-items: center;
-    display: flex;
-    gap: 1.5rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-    .nav-links a:not(.btn) {
-        color: #212529;
-        text-decoration: none;
-    }
-
-        .nav-links a:not(.btn):hover {
-            color: #006bb7;
-        }
-
-/* Menu do celular (checkbox escondido controla abrir/fechar). */
-.nav-toggle {
-    display: none;
-}
-
-.nav-toggle-label {
-    cursor: pointer;
-    display: none;
-    padding: 0.75rem 0.25rem;
-}
-
-    .nav-toggle-label span,
-    .nav-toggle-label span::before,
-    .nav-toggle-label span::after {
-        background: #212529;
-        display: block;
-        height: 2px;
-        position: relative;
-        width: 1.5rem;
-    }
-
-        .nav-toggle-label span::before,
-        .nav-toggle-label span::after {
-            content: "";
-            position: absolute;
-        }
-
-        .nav-toggle-label span::before {
-            top: -7px;
-        }
-
-        .nav-toggle-label span::after {
-            top: 7px;
-        }
-
-@media (max-width: 767.98px) {
-    .nav-toggle-label {
-        display: block;
-    }
-
-    .nav-links {
-        align-items: flex-start;
-        display: none;
-        flex-direction: column;
-        gap: 1rem;
-        padding: 0.5rem 0 1rem;
-        width: 100%;
-    }
-
-    .nav-toggle:checked ~ .nav-links {
-        display: flex;
-    }
+@media (max-width: 760px) {
+    .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start;
+        gap: var(--e4); padding: var(--e5) var(--gutter); background: var(--fundo); border-bottom: 1px solid var(--linha); }
+    .menu.aberto { display: flex; }
+    .menu .menu-acesso { padding-left: 0; border-left: 0; padding-top: var(--e4); border-top: 1px solid var(--linha); width: 100%; }
+    .menu-botao { display: inline-flex; }
+    .topo { gap: var(--e3); }
+    .botao--topo { display: none; }
+    .marca-logo { height: 30px; }
 }

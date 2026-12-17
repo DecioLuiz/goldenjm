@@ -1,16 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
+    @* Marca que o JavaScript está ativo; o CSS do site público usa isso para preparar as animações. *@
+    <script>document.documentElement.classList.add("js")</script>
     <ResourcePreloader />
     <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]" />
     <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["css/publico.css"]" />
     <link rel="stylesheet" href="@Assets["GoldenJM.styles.css"]" />
     <ImportMap />
-    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="publico/logo.svg" />
     <HeadOutlet @rendermode="PageRenderMode" />
 </head>
 

@@ -1,28 +1,24 @@
-@* Barra de navegação do site público.
-   O menu "hambúrguer" do celular funciona só com CSS (checkbox), sem JavaScript,
-   para funcionar também nas páginas de login, que não são interativas. *@
+@* Topo (navbar) do site público.
+   Os links com # levam às seções da home; em outras páginas (ex.: login),
+   o <base href="/"> faz "#servicos" virar "/#servicos" e o visitante volta à home. *@
 
-<header class="public-header">
-    <nav class="container public-nav" aria-label="Navegação principal">
-        <a class="brand" href="">GoldenJM</a>
-
-        <input type="checkbox" id="public-nav-toggle" class="nav-toggle" />
-        <label for="public-nav-toggle" class="nav-toggle-label" title="Menu">
-            <span></span>
-        </label>
-
-        <ul class="nav-links">
-            <li><a href="">Início</a></li>
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#contato">Contato</a></li>
-            <AuthorizeView Roles="@AppRoles.Admin">
-                <Authorized>
-                    <li><a class="btn btn-primary btn-sm px-3" href="admin">Painel</a></li>
-                </Authorized>
-                <NotAuthorized>
-                    <li><a class="btn btn-primary btn-sm px-3" href="Account/Login">Login</a></li>
-                </NotAuthorized>
-            </AuthorizeView>
-        </ul>
+<header class="topo">
+    <a href="#inicio" class="marca" aria-label="@SitePublico.Nome, início">
+        <img src="publico/logo-horizontal.svg" alt="@SitePublico.Nome" class="marca-logo" width="128" height="36" />
+    </a>
+    <nav class="menu" id="menu" aria-label="Seções">
+        <a href="#servicos">Serviços</a>
+        <a href="#parceiros">Parceiros</a>
+        <a href="#perguntas">Perguntas</a>
+        <AuthorizeView Roles="@AppRoles.Admin">
+            <Authorized>
+                <a href="admin" class="menu-acesso">Painel</a>
+            </Authorized>
+            <NotAuthorized>
+                <a href="Account/Login" class="menu-acesso">Login</a>
+            </NotAuthorized>
+        </AuthorizeView>
     </nav>
+    <a href="#contato" class="botao botao--topo">Simular grátis</a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>

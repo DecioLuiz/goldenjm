@@ -1,0 +1,33 @@
+@* PARCEIROS: faixa amarela com os logos dos bancos e financeiras.
+   Para colocar logos: salve os arquivos em wwwroot/publico/parceiros/ (SVG ou PNG transparente)
+   e preencha a lista "logos" abaixo. Enquanto vazia, aparecem quadros reservados.
+   O logo fica em tons de cinza e ganha a cor ao passar o mouse. *@
+
+<section id="parceiros" class="secao faixa faixa--amarela">
+    <div class="contem">
+        <h2 data-revelar>Instituições parceiras</h2>
+        <ul class="parceiros" data-revelar aria-label="Logos das instituições parceiras">
+            @if (logos.Length == 0)
+            {
+                @for (var i = 0; i < QuadrosReservados; i++)
+                {
+                    <li class="parceiro"></li>
+                }
+            }
+            else
+            {
+                @foreach (var (arquivo, nome) in logos)
+                {
+                    <li class="parceiro"><img src="publico/parceiros/@arquivo" alt="@nome" loading="lazy" /></li>
+                }
+            }
+        </ul>
+    </div>
+</section>
+
+@code {
+    private const int QuadrosReservados = 8;
+
+    // Ex.: ("banco-exemplo.svg", "Banco Exemplo")
+    private static readonly (string Arquivo, string Nome)[] logos = [];
+}

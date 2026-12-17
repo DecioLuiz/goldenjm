@@ -10,7 +10,7 @@ namespace GoldenJM.Tests.Security;
 // fora da pasta Admin, sem a regra [Authorize(Roles = Admin)].
 public class AuthorizationRulesTests
 {
-    private static readonly Assembly ClientAssembly = typeof(GoldenJM.Client.Pages.Home).Assembly;
+    private static readonly Assembly ClientAssembly = typeof(GoldenJM.Client.Pages.NotFound).Assembly;
     private static readonly Assembly ServerAssembly = typeof(GoldenJM.Data.ApplicationUser).Assembly;
 
     // "Página" = componente com @page, que vira um [Route] depois de compilado.
@@ -45,11 +45,15 @@ public class AuthorizationRulesTests
         Assert.Empty(unprotected);
     }
 
-    [Fact]
-    public void TodaPaginaDaPastaAdmin_TemRotaComecandoEmAdmin()
+    // Há páginas do painel nos dois projetos: no Client (WebAssembly) e no servidor
+    // (as que acessam o banco diretamente, como os pedidos de simulação).
+    [Theory]
+    [InlineData("GoldenJM.Client.Pages.Admin")]
+    [InlineData("GoldenJM.Components.Pages.Admin")]
+    public void TodaPaginaDaPastaAdmin_TemRotaComecandoEmAdmin(string adminNamespace)
     {
         var pagesInAdminFolder = AllPages()
-            .Where(page => page.Namespace == "GoldenJM.Client.Pages.Admin")
+            .Where(page => page.Namespace == adminNamespace)
             .ToList();
 
         Assert.NotEmpty(pagesInAdminFolder);
@@ -63,13 +67,14 @@ public class AuthorizationRulesTests
     [Theory]
     [InlineData(typeof(GoldenJM.Components.Account.Pages.Register))]
     [InlineData(typeof(GoldenJM.Components.Account.Pages.RegisterConfirmation))]
-    public void PaginasDeCadastroDeUsuario_ExigemPapelAdmin(Type page)
+    [InlineData(typeof(GoldenJM.Components.Pages.Admin.PedidosSimulacao))] // dados pessoais de clientes
+    public void PaginasComDadosSensiveis_ExigemPapelAdmin(Type page)
     {
         Assert.True(RequiresAdmin(page), $"{page.Name} deveria exigir o papel {AppRoles.Admin}.");
     }
 
     [Theory]
-    [InlineData(typeof(GoldenJM.Client.Pages.Home))]
+    [InlineData(typeof(GoldenJM.Components.Pages.Home))]
     [InlineData(typeof(GoldenJM.Client.Pages.NotFound))]
     [InlineData(typeof(GoldenJM.Components.Account.Pages.Login))]
     [InlineData(typeof(GoldenJM.Components.Account.Pages.ForgotPassword))]

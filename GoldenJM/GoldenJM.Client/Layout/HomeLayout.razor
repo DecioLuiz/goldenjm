@@ -1,0 +1,21 @@
+@inherits LayoutComponentBase
+
+@* Layout da HOME pública: o conteúdo vai de ponta a ponta (a abertura em filme
+   passa por baixo do topo transparente) e há o botão flutuante do WhatsApp. *@
+
+<div class="publico">
+    <PublicNavMenu />
+
+    <main>
+        @Body
+    </main>
+
+    <PublicFooter />
+    <WhatsAppFlutuante />
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Ocorreu um erro inesperado.
+    <a href="." class="reload">Recarregar</a>
+    <span class="dismiss">🗙</span>
+</div>

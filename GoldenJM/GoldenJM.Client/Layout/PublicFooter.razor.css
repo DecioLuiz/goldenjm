@@ -1,0 +1,7 @@
+.rodape { border-top: 1px solid var(--linha); padding-block: var(--e8) var(--e7); }
+.rodape-logo { width: clamp(140px, 14vw, 200px); height: auto; margin: 0 0 var(--e7); }
+.rodape-fim { margin: var(--e7) 0 0; padding-top: var(--e5); border-top: 1px solid var(--linha); font-size: 14px; color: var(--texto-3); }
+.rodape-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--e6); color: var(--texto-2); font-size: 15px; }
+.rodape-grade p { margin: 0 0 var(--e1); }
+.rodape-grade a { color: var(--texto-2); }
+.rodape-titulo { color: var(--texto-3); }

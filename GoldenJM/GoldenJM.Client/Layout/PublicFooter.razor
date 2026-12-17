@@ -1,0 +1,29 @@
+@* Rodapé do site público. *@
+
+<footer class="rodape">
+    <div class="contem">
+        <img src="publico/logo.svg" alt="@SitePublico.Nome" class="rodape-logo" width="190" height="157" loading="lazy" />
+        <div class="rodape-grade">
+            <div>
+                <p class="rodape-titulo">Endereço</p>
+                <p>@SitePublico.EnderecoLinha1</p>
+                <p>@SitePublico.EnderecoLinha2</p>
+                <p class="numero">CEP @SitePublico.Cep</p>
+                <p><a href="@SitePublico.ComoChegarUrl" target="_blank" rel="noopener">Como chegar</a></p>
+            </div>
+            <div>
+                <p class="rodape-titulo">Horário</p>
+                <p>@SitePublico.Horario</p>
+            </div>
+            <div>
+                <p class="rodape-titulo">Contato</p>
+                <p><a href="@SitePublico.WhatsAppLink()" target="_blank" rel="noopener">WhatsApp <span class="numero">@SitePublico.WhatsAppExibicao</span></a></p>
+                <p><a href="@SitePublico.InstagramUrl" target="_blank" rel="noopener">Instagram</a></p>
+            </div>
+        </div>
+        <p class="rodape-fim">
+            A @SitePublico.Nome atua como correspondente bancário das instituições parceiras. Crédito sujeito a análise e aprovação.<br />
+            &copy; @DateTime.Now.Year @SitePublico.Nome
+        </p>
+    </div>
+</footer>

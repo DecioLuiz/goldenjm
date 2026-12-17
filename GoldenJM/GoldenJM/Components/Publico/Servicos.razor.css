@@ -1,0 +1,11 @@
+.lista-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e8); align-items: start; }
+.lista-cabeca { position: sticky; top: 112px; }
+.itens { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.item { padding: var(--e5) 0; border-bottom: 1px solid var(--linha); }
+.item h3 { margin: 0 0 var(--e2); font-size: clamp(20px, 1.7vw, 26px); }
+.item p { margin: 0; font-size: 16px; }
+
+@media (max-width: 900px) {
+    .lista-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e7); }
+    .lista-cabeca { position: static; }
+}

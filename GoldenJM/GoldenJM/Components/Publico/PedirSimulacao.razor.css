@@ -1,0 +1,39 @@
+.visita-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e8); align-items: start; }
+.visita-dados .acoes { margin-top: var(--e5); }
+
+/* O <form> e os campos são gerados por componentes do Blazor (EditForm, InputText...).
+   Para o CSS isolado alcançá-los, as regras usam ::deep a partir de .visita-grade. */
+.visita-grade ::deep .form {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--e4);
+    background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--raio); padding: var(--e6);
+}
+.visita-grade ::deep .form--enviado { display: block; }
+.visita-grade ::deep .form h3 { margin-bottom: var(--e3); }
+.visita-grade ::deep .campo { display: grid; gap: var(--e2); align-content: start; }
+.visita-grade ::deep .campo--inteiro { grid-column: 1 / -1; }
+.visita-grade ::deep .campo label { font-size: 15px; color: var(--texto-2); }
+.visita-grade ::deep .campo input,
+.visita-grade ::deep .campo textarea,
+.visita-grade ::deep .campo select {
+    width: 100%; font: inherit; color: var(--texto); background: var(--fundo);
+    border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: var(--e3) var(--e4);
+    transition: border-color var(--rapido) var(--ease); resize: vertical; outline: none;
+}
+.visita-grade ::deep .campo input:hover,
+.visita-grade ::deep .campo textarea:hover,
+.visita-grade ::deep .campo select:hover { border-color: var(--texto-3); }
+.visita-grade ::deep .campo input:focus-visible,
+.visita-grade ::deep .campo textarea:focus-visible,
+.visita-grade ::deep .campo select:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; border-color: transparent; }
+/* Campo com erro (classe "invalid" vem do Blazor após a validação) */
+.visita-grade ::deep .campo .invalid { border-color: var(--erro); }
+.visita-grade ::deep .validation-message { color: var(--erro); font-size: 14px; }
+.visita-grade ::deep .pote { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.visita-grade ::deep .form-aviso { margin: 0; font-size: 14px; color: var(--texto-3); }
+
+@media (max-width: 900px) {
+    .visita-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e7); }
+}
+@media (max-width: 760px) {
+    .visita-grade ::deep .form { grid-template-columns: minmax(0, 1fr); padding: var(--e5); }
+}

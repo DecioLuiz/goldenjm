@@ -1,0 +1,89 @@
+@page "/admin/simulacoes"
+@using GoldenJM.Simulacoes
+@inject PedidoSimulacaoService Pedidos
+
+<PageTitle>Pedidos de simulação · Painel</PageTitle>
+
+<h1>Pedidos de simulação</h1>
+<p class="text-muted">Enviados pelo formulário da home, do mais novo para o mais antigo.</p>
+
+@if (pagina is null)
+{
+    <p><em>Carregando...</em></p>
+}
+else if (pagina.Total == 0)
+{
+    <p>Nenhum pedido recebido ainda.</p>
+}
+else
+{
+    <p>@pagina.Total pedido(s) no total.</p>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Recebido em</th>
+                    <th>Nome</th>
+                    <th>WhatsApp</th>
+                    <th>Serviço</th>
+                    <th>E-mail</th>
+                    <th>Mensagem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pedido in pagina.Itens)
+                {
+                    @* Tudo que o visitante digitou é exibido como TEXTO (o Razor escapa o HTML automaticamente).
+                       Nunca use MarkupString com esses dados: abriria brecha para XSS. *@
+                    <tr>
+                        <td class="text-nowrap">@HorarioDeBrasilia(pedido.CriadoEm).ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@pedido.Nome</td>
+                        <td class="text-nowrap">
+                            <a href="@TelefoneBrasil.LinkWhatsApp(pedido.Telefone)" target="_blank" rel="noopener">@TelefoneBrasil.Formatar(pedido.Telefone)</a>
+                        </td>
+                        <td>@pedido.Servico</td>
+                        <td>
+                            @if (pedido.Email is not null)
+                            {
+                                <a href="mailto:@pedido.Email">@pedido.Email</a>
+                            }
+                        </td>
+                        <td style="white-space: pre-line; min-width: 16rem;">@pedido.Mensagem</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (pagina.TotalPaginas > 1)
+    {
+        <nav aria-label="Páginas" class="d-flex gap-3 align-items-center">
+            @if (pagina.TemAnterior)
+            {
+                <a class="btn btn-outline-secondary btn-sm" href="admin/simulacoes?pagina=@(pagina.Pagina - 1)">Anterior</a>
+            }
+            <span>Página @pagina.Pagina de @pagina.TotalPaginas</span>
+            @if (pagina.TemProxima)
+            {
+                <a class="btn btn-outline-secondary btn-sm" href="admin/simulacoes?pagina=@(pagina.Pagina + 1)">Próxima</a>
+            }
+        </nav>
+    }
+}
+
+@code {
+    private static readonly TimeZoneInfo Brasilia = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo");
+
+    private PaginaDePedidos? pagina;
+
+    [SupplyParameterFromQuery(Name = "pagina")]
+    private int? Pagina { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        pagina = await Pedidos.ListarAsync(Pagina ?? 1);
+    }
+
+    private static DateTimeOffset HorarioDeBrasilia(DateTimeOffset utc) => TimeZoneInfo.ConvertTime(utc, Brasilia);
+}

@@ -1,0 +1,60 @@
+@* ABERTURA CINEMATOGRÁFICA: o "filme" toca conforme a rolagem.
+   Carro (0–20%) → moto (23–43%) → casa (46–55%) → dinheiro (57–78%) → logo (80–100%).
+   Cada objeto do filme tem o seu momento de texto; o trilho embaixo mostra em que parte a pessoa está.
+   Os quadros são desenhados num <canvas> pelo js/site-publico.js, que lê os data-frames-* abaixo. *@
+
+<section id="inicio" class="cine" style="--altura: 500svh" aria-label="Abertura"
+         data-frames-total="@TotalQuadros"
+         data-frames-desktop="publico/frames/desktop/f_{n}.webp"
+         data-frames-mobile="publico/frames/mobile/f_{n}.webp">
+    <div class="cine-palco">
+        <picture>
+            <source media="(max-width: 760px)" srcset="publico/poster-mobile.jpg" />
+            <img class="cine-poster" src="publico/poster.jpg" alt="" fetchpriority="high" />
+        </picture>
+        <canvas class="cine-canvas" aria-hidden="true"></canvas>
+        <div class="cine-base" aria-hidden="true"></div>
+
+        <div class="momento momento--primeiro" data-de="0" data-ate="0.2" data-lado="esquerda">
+            <h1>Crédito<br /> com a parcela<br /> na mesa</h1>
+            <p class="apoio">Você vê a parcela, a taxa e o prazo antes de assinar. Simulação sem custo, pelo WhatsApp ou na loja da Getúlio Vargas.</p>
+            <div class="acoes">
+                <a class="botao" href="@SitePublico.WhatsAppLink()" target="_blank" rel="noopener">Quero ver minha parcela</a>
+                <a href="#servicos" class="botao botao--secundario">Ver serviços</a>
+            </div>
+        </div>
+
+        <div class="momento" data-de="0.23" data-ate="0.43" data-lado="esquerda">
+            <p class="destaque">Carro ou moto, novo ou seminovo</p>
+        </div>
+
+        <div class="momento" data-de="0.46" data-ate="0.555" data-lado="esquerda">
+            <p class="destaque">Casa, apartamento ou terreno</p>
+        </div>
+
+        <div class="momento" data-de="0.565" data-ate="0.78" data-lado="esquerda">
+            <p class="numero-grande">24h</p>
+            <p class="destaque">depois da aprovação, o FGTS antecipado cai na sua conta via Pix</p>
+        </div>
+
+        <div class="momento" data-de="0.8" data-ate="1" data-lado="esquerda">
+            <p class="destaque">Tudo começa com uma simulação grátis</p>
+        </div>
+
+        <div class="cine-trilho" aria-hidden="true">
+            <ol>
+                <li data-de="0" data-ate="0.215">Veículos</li>
+                <li data-de="0.215" data-ate="0.445">Motos</li>
+                <li data-de="0.445" data-ate="0.56">Imóveis</li>
+                <li data-de="0.56" data-ate="0.79">FGTS</li>
+                <li data-de="0.79" data-ate="1">Golden</li>
+            </ol>
+            <div class="cine-barra"><span></span></div>
+        </div>
+    </div>
+</section>
+
+@code {
+    /// <summary>Quantidade de quadros em wwwroot/publico/frames/desktop (e mobile).</summary>
+    public const int TotalQuadros = 160;
+}

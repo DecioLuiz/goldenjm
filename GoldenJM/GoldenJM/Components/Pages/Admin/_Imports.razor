@@ -1,0 +1,7 @@
+@* Vale para TODAS as páginas do painel que ficam no projeto do SERVIDOR (as que acessam
+   o banco diretamente). Mesmas regras de GoldenJM.Client/Pages/Admin:
+   layout do painel + exigência do papel Admin.
+   ExcludeFromInteractiveRouting: são renderizadas no servidor (não vão para o WebAssembly). *@
+@layout AdminLayout
+@attribute [Authorize(Roles = AppRoles.Admin)]
+@attribute [ExcludeFromInteractiveRouting]

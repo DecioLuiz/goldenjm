@@ -1,0 +1,21 @@
+/* Parceiros: quadros claros sobre o amarelo, à espera dos logos dos bancos e financeiras */
+.parceiros { list-style: none; margin: var(--e7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e4); }
+.parceiro {
+    aspect-ratio: 5 / 2; display: grid; place-items: center; padding: var(--e5);
+    border-radius: var(--raio); background: color-mix(in srgb, var(--fundo) 55%, var(--filme));
+    transition: background-color var(--rapido) var(--ease), transform var(--rapido) var(--ease);
+}
+/* Logo em tom neutro; ganha a cor original quando o quadro é apontado */
+.parceiro img {
+    max-width: 100%; max-height: 64px; width: auto; height: auto; object-fit: contain;
+    filter: grayscale(1); opacity: 0.72;
+    transition: filter var(--rapido) var(--ease), opacity var(--rapido) var(--ease), transform var(--rapido) var(--ease);
+}
+@media (hover: hover) {
+    .parceiro:hover { background: var(--fundo); transform: translateY(-4px); }
+    .parceiro:hover img { filter: none; opacity: 1; transform: scale(1.04); }
+}
+
+@media (max-width: 900px) {
+    .parceiros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e3); }
+}

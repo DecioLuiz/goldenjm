@@ -1,0 +1,68 @@
+.cine { position: relative; height: var(--altura, 420svh); }
+.cine-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--filme); }
+.cine-poster, .cine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.js .cine-canvas:not(.pronto) { opacity: 0; }
+/* Fim do filme: a base do quadro se funde num amarelo único, que a seção seguinte continua */
+.cine-base { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--filme-base) 0%, transparent 12%); }
+
+/* O assunto do filme fica embaixo à direita; o texto ocupa a coluna esquerda, centrado na altura */
+.momento {
+    position: absolute; left: var(--gutter); top: 0; bottom: 0;
+    width: min(560px, calc(100% - 2 * var(--gutter)));
+    display: flex; flex-direction: column; justify-content: center;
+    padding-block: 88px 112px;
+}
+.momento h1 { margin-bottom: var(--e5); }
+.momento .apoio { font-size: clamp(18px, 1.35vw, 21px); line-height: 1.5; color: var(--texto); max-width: 32ch; margin-bottom: var(--e6); }
+.numero-grande {
+    font: 500 clamp(104px, 12vw, 196px)/0.86 var(--fonte-titulo); letter-spacing: -0.05em;
+    color: var(--texto); margin: 0 0 var(--e4);
+}
+.momento .destaque {
+    font-family: var(--fonte-titulo); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(34px, 3.6vw, 58px); line-height: 1.06;
+    color: var(--texto); margin: 0 0 var(--e5); text-wrap: balance;
+}
+.momento .numero-grande + .destaque { font-size: clamp(26px, 2.4vw, 38px); line-height: 1.15; max-width: 18ch; }
+.momento .destaque:last-child { margin-bottom: 0; }
+
+/* Trilho: as etapas do filme e uma barra que acompanha a rolagem */
+.cine-trilho { position: absolute; left: var(--gutter); bottom: clamp(24px, 4svh, 40px); width: min(620px, calc(100% - 2 * var(--gutter)));
+    opacity: clamp(0, calc((1 - var(--p, 0)) * 25), 1); /* some nos últimos 4% para o filme terminar limpo */ }
+.cine-trilho ol { list-style: none; margin: 0 0 var(--e3); padding: 0; display: flex; gap: var(--e6); font-size: 14px; color: var(--texto); }
+.cine-trilho li { opacity: 0.45; transition: opacity var(--medio) var(--ease); }
+.cine-trilho li.ativo { opacity: 1; font-weight: 500; }
+.cine-barra { height: 2px; background: var(--linha-forte); border-radius: 2px; overflow: hidden; }
+.cine-barra span { display: block; height: 100%; background: var(--texto); transform-origin: left; transform: scaleX(var(--p, 0)); }
+html:not(.js) .cine-trilho { display: none; }
+
+/* Sobre o amarelo do filme, o botão principal é grafite (o amarelo sumiria) */
+.cine .botao { background: var(--texto); color: var(--fundo); }
+.cine .botao:hover { background: color-mix(in srgb, var(--texto) 84%, var(--fundo)); }
+.cine .botao--secundario { background: transparent; color: var(--texto); border-color: var(--linha-forte); }
+.cine .botao--secundario:hover { background: color-mix(in srgb, var(--texto) 8%, transparent); }
+
+/* Sem JavaScript: só o primeiro momento aparece, sobre o pôster */
+html:not(.js) .cine { height: 100svh; }
+html:not(.js) .momento ~ .momento { display: none; }
+/* Com JavaScript: cada momento aparece na sua faixa da rolagem */
+.js .momento { opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity var(--medio) var(--ease), transform var(--medio) var(--ease); }
+.js .momento.ativo { opacity: 1; transform: none; pointer-events: auto; }
+
+/* No celular o filme ocupa o terço de cima; o texto fica embaixo */
+@media (max-width: 760px) {
+    .momento { left: var(--gutter); right: var(--gutter); width: auto; top: 50svh; bottom: 0; padding-block: 0 40px; justify-content: center; }
+    .momento .apoio { margin-bottom: var(--e5); }
+    .momento .destaque { font-size: clamp(30px, 8.4vw, 38px); }
+    .numero-grande { font-size: clamp(88px, 26vw, 120px); }
+    .cine-trilho { left: 0; right: 0; bottom: 0; width: auto; }
+    .cine-trilho ol { display: none; }
+    .cine-barra { border-radius: 0; height: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cine { height: 100svh; }
+    .js .momento--primeiro { opacity: 1; transform: none; pointer-events: auto; }
+    .momento ~ .momento { display: none; }
+    .cine-trilho { display: none; }
+}

@@ -1,0 +1,10 @@
+/* A primeira seção continua o amarelo do fim do filme e desce para o papel */
+.secao--ponte { background: linear-gradient(to bottom, var(--filme-base) 0, var(--fundo) clamp(260px, 42vh, 460px)); padding-top: clamp(88px, 12vh, 144px); }
+
+.frase-grande {
+    font-family: var(--fonte-titulo); font-weight: 500; letter-spacing: -0.01em; font-size: clamp(30px, 3.6vw, 56px);
+    line-height: 1.16; color: var(--texto); max-width: 26ch; margin: 0 0 var(--e6);
+}
+.frase-grande .tom { color: var(--texto-3); }
+.frase-grande mark { color: var(--texto); background: linear-gradient(transparent 58%, var(--acento) 58%, var(--acento) 92%, transparent 92%); padding: 0 0.04em; }
+.frase-grande + p { max-width: 62ch; }

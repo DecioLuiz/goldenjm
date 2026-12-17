@@ -1,0 +1,32 @@
+@page "/"
+@layout HomeLayout
+
+@* HOME PÚBLICA (site cinematográfico da Golden).
+   Renderizada no servidor, sem interatividade do Blazor: carrega rápido, é boa para
+   buscadores (SEO) e não baixa o WebAssembly para o visitante. A animação é feita
+   pelo wwwroot/js/site-publico.js. Cada seção é um componente em Components/Publico. *@
+@attribute [ExcludeFromInteractiveRouting]
+
+<PageTitle>@SitePublico.Nome · Crédito e consórcio em João Monlevade</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Empréstimo consignado, antecipação do FGTS, financiamento e refinanciamento de veículos, seguros, consórcios e renegociação de dívidas em João Monlevade. Simulação sem custo." />
+    <meta property="og:title" content="@SitePublico.Nome" />
+    <meta property="og:description" content="Empréstimo consignado, FGTS, veículos, seguros, consórcios e renegociação de dívidas em João Monlevade. Simulação sem custo." />
+    <meta property="og:image" content="publico/poster.jpg" />
+    <meta name="theme-color" content="#f6f3ea" />
+    <link rel="preload" as="image" href="publico/poster.jpg" media="(min-width: 761px)" />
+    <link rel="preload" as="image" href="publico/poster-mobile.jpg" media="(max-width: 760px)" />
+</HeadContent>
+
+<Abertura />
+<Apresentacao />
+<Servicos />
+<Parceiros />
+<Perguntas />
+<PedirSimulacao Enviado="@(Simulacao == "enviada")" />
+
+@code {
+    [SupplyParameterFromQuery(Name = "simulacao")]
+    private string? Simulacao { get; set; }
+}
