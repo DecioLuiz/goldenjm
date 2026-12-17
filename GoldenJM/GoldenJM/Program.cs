@@ -46,6 +46,7 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
     .AddRoles<IdentityRole>() // habilita papéis (ex.: Admin) e os inclui no login do usuário
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddSignInManager()
+    .AddErrorDescriber<IdentityErrorDescriberPtBr>() // mensagens de erro do Identity em português
     .AddDefaultTokenProviders();
 
 builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();

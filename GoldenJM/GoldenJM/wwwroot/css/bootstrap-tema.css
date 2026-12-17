@@ -1,0 +1,154 @@
+/* ==========================================================================
+   BOOTSTRAP COM A PALETA GOLDEN
+   O painel administrativo e as telas de conta (login, gerenciar conta...) usam
+   classes do Bootstrap (btn-primary, alert, nav-pills, table...). Em vez de mudar
+   cada tela, trocamos aqui as variáveis do Bootstrap pelas cores do tema.css.
+   Carregado DEPOIS do bootstrap.min.css (veja App.razor).
+   ========================================================================== */
+
+:root {
+  /* Página */
+  --bs-body-font-family: var(--fonte-texto);
+  --bs-font-monospace: var(--fonte-numero);
+  --bs-body-bg: var(--fundo);
+  --bs-body-bg-rgb: var(--fundo-rgb);
+  --bs-body-color: var(--texto);
+  --bs-body-color-rgb: var(--texto-rgb);
+  --bs-emphasis-color: var(--texto);
+  --bs-emphasis-color-rgb: var(--texto-rgb);
+  --bs-secondary-color: var(--texto-2);
+  --bs-secondary-color-rgb: var(--texto-2-rgb);
+  --bs-tertiary-color: var(--texto-3);
+  --bs-tertiary-color-rgb: var(--texto-3-rgb);
+  --bs-secondary-bg: var(--superficie);
+  --bs-tertiary-bg: var(--superficie);
+  --bs-border-color: var(--borda-campo);
+  --bs-border-color-translucent: var(--linha-forte);
+  --bs-heading-color: var(--texto);
+  --bs-highlight-bg: var(--acento-suave);
+  --bs-highlight-color: var(--texto);
+
+  /* Links: grafite sublinhado (o amarelo não tem contraste sobre o papel) */
+  --bs-link-color: var(--texto);
+  --bs-link-color-rgb: var(--texto-rgb);
+  --bs-link-hover-color: var(--texto);
+  --bs-link-hover-color-rgb: var(--texto-rgb);
+  --bs-link-decoration: underline;
+
+  /* Foco: anel grafite em vez do azul */
+  --bs-focus-ring-color: rgba(var(--texto-rgb), 0.3);
+
+  /* Cores de "intenção" */
+  --bs-primary: var(--acento);
+  --bs-primary-rgb: var(--acento-rgb);
+  --bs-primary-text-emphasis: var(--acento-escuro);
+  --bs-primary-bg-subtle: var(--acento-suave);
+  --bs-primary-border-subtle: var(--acento-borda);
+
+  --bs-secondary: var(--texto-3);
+  --bs-secondary-rgb: var(--texto-3-rgb);
+  --bs-secondary-text-emphasis: var(--texto);
+  --bs-secondary-bg-subtle: var(--superficie);
+  --bs-secondary-border-subtle: var(--superficie-2);
+
+  --bs-warning: var(--acento);
+  --bs-warning-rgb: var(--acento-rgb);
+  --bs-warning-text-emphasis: var(--acento-escuro);
+  --bs-warning-bg-subtle: var(--acento-suave);
+  --bs-warning-border-subtle: var(--acento-borda);
+
+  --bs-info: var(--texto-2);
+  --bs-info-rgb: var(--texto-2-rgb);
+  --bs-info-text-emphasis: var(--texto);
+  --bs-info-bg-subtle: var(--superficie);
+  --bs-info-border-subtle: var(--superficie-2);
+
+  --bs-danger: var(--erro);
+  --bs-danger-rgb: var(--erro-rgb);
+  --bs-danger-text-emphasis: var(--erro-escuro);
+  --bs-danger-bg-subtle: var(--erro-suave);
+  --bs-danger-border-subtle: var(--erro-borda);
+
+  --bs-success: var(--sucesso);
+  --bs-success-rgb: var(--sucesso-rgb);
+  --bs-success-text-emphasis: var(--sucesso-escuro);
+  --bs-success-bg-subtle: var(--sucesso-suave);
+  --bs-success-border-subtle: var(--sucesso-borda);
+}
+
+/* ── Botões (o Bootstrap fixa as cores dentro de cada classe) ─────────── */
+.btn-primary {
+  --bs-btn-color: var(--acento-texto);
+  --bs-btn-bg: var(--acento);
+  --bs-btn-border-color: var(--acento);
+  --bs-btn-hover-color: var(--acento-texto);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--acento) 86%, var(--texto));
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--acento) 86%, var(--texto));
+  --bs-btn-focus-shadow-rgb: var(--texto-rgb);
+  --bs-btn-active-color: var(--acento-texto);
+  --bs-btn-active-bg: color-mix(in srgb, var(--acento) 78%, var(--texto));
+  --bs-btn-active-border-color: color-mix(in srgb, var(--acento) 78%, var(--texto));
+  --bs-btn-disabled-color: var(--texto-3);
+  --bs-btn-disabled-bg: var(--superficie-2);
+  --bs-btn-disabled-border-color: var(--superficie-2);
+}
+
+.btn-danger {
+  --bs-btn-color: var(--fundo);
+  --bs-btn-bg: var(--erro);
+  --bs-btn-border-color: var(--erro);
+  --bs-btn-hover-color: var(--fundo);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--erro) 85%, var(--texto));
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--erro) 85%, var(--texto));
+  --bs-btn-focus-shadow-rgb: var(--erro-rgb);
+  --bs-btn-active-color: var(--fundo);
+  --bs-btn-active-bg: color-mix(in srgb, var(--erro) 75%, var(--texto));
+  --bs-btn-active-border-color: color-mix(in srgb, var(--erro) 75%, var(--texto));
+  --bs-btn-disabled-color: var(--fundo);
+  --bs-btn-disabled-bg: var(--erro);
+  --bs-btn-disabled-border-color: var(--erro);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--texto);
+  --bs-btn-border-color: var(--linha-forte);
+  --bs-btn-hover-color: var(--texto);
+  --bs-btn-hover-bg: var(--superficie);
+  --bs-btn-hover-border-color: var(--texto-3);
+  --bs-btn-focus-shadow-rgb: var(--texto-rgb);
+  --bs-btn-active-color: var(--texto);
+  --bs-btn-active-bg: var(--superficie-2);
+  --bs-btn-active-border-color: var(--texto-3);
+  --bs-btn-disabled-color: var(--texto-3);
+  --bs-btn-disabled-border-color: var(--linha);
+}
+
+.btn-link {
+  --bs-btn-color: var(--texto);
+  --bs-btn-hover-color: var(--texto);
+  --bs-btn-active-color: var(--texto);
+  --bs-btn-disabled-color: var(--texto-3);
+}
+
+/* ── Abas/listas de navegação (ex.: menu de "Gerenciar conta") ─────────── */
+.nav {
+  --bs-nav-link-color: var(--texto-2);
+  --bs-nav-link-hover-color: var(--texto);
+}
+.nav-pills {
+  --bs-nav-pills-link-active-color: var(--acento-texto);
+  --bs-nav-pills-link-active-bg: var(--acento);
+}
+
+/* ── Campos de formulário (o Bootstrap fixa o azul no foco) ───────────── */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--texto-3);
+  box-shadow: 0 0 0 0.2rem rgba(var(--texto-rgb), 0.18);
+}
+.form-check-input:checked {
+  /* grafite: o "visto" branco não apareceria sobre o amarelo */
+  background-color: var(--texto);
+  border-color: var(--texto);
+}

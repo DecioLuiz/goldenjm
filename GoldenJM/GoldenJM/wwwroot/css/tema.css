@@ -1,0 +1,98 @@
+/* ==========================================================================
+   TEMA GOLDEN — a paleta e as fontes da marca, para o APP INTEIRO
+   (site público, telas de conta e painel administrativo).
+
+   REGRA: nenhum outro CSS do projeto usa cor fixa (#xxxxxx); todos usam
+   estas variáveis. Assim a paleta muda num lugar só.
+   (Há um teste automatizado que confere isso: TemaCoresTests.)
+   ========================================================================== */
+
+/* ── Fontes (servidas localmente) ─────────────────────────────────────── */
+@font-face {
+  font-family: "Albert Sans"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/albert-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Albert Sans"; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url("../fonts/albert-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/ibm-plex-mono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ── Tokens: toda cor e toda fonte passam por aqui ────────────────────── */
+:root {
+  /* Rampa de neutros do mundo da loja: papel de contrato, grafite do logo */
+  --fundo: #f6f3ea;          /* off-white de papel */
+  --superficie: #eeeadf;
+  --superficie-2: #e5e0d3;
+  --texto: #373435;          /* o grafite do próprio logo */
+  --texto-2: #5b5856;        /* texto secundário (6,4:1 sobre o fundo) */
+  --texto-3: #716e6a;        /* texto apagado (4,5:1) */
+  --linha: rgb(55 52 53 / 0.12);
+  --linha-forte: rgb(55 52 53 / 0.28);
+  --cinza-marca: #9b9b9b;    /* cinza do logo: só em linhas e detalhes, nunca em texto */
+
+  /* Um acento: o amarelo da marca. Texto em cima dele é grafite (7,7:1) */
+  --acento: #f9c426;
+  --acento-texto: #373435;
+  --filme: #e2c256;          /* amarelo do fundo do vídeo: palco e faixa */
+  --filme-base: #dcbf60;     /* amarelo da base dos quadros: costura o fim do filme com a página */
+  --foco: #373435;
+  --erro: #a1251b;
+
+  /* WhatsApp: verde escurecido para o ícone claro ter contraste */
+  --whats: #1b8a4c;
+  --whats-hover: #17783f;
+  --whats-icone: #f4fbf6;
+
+  /* Preciso, técnico, calmo: uma família só, e números em mono */
+  --fonte-titulo: "Albert Sans", "Segoe UI", sans-serif;
+  --fonte-texto: "Albert Sans", "Segoe UI", sans-serif;
+  --fonte-numero: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Escala de 4px */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px;
+  --e6: 32px; --e7: 48px; --e8: 64px; --e9: 96px; --e10: 128px;
+
+  --raio: 10px;
+  --raio-foto: 2px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --largura: 1280px;
+  --secao-y: clamp(72px, 10vh, 120px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --rapido: 160ms;
+  --medio: 600ms;
+
+  /* ── Derivados da paleta: estados e avisos (telas de conta e painel) ── */
+  --borda-campo: #cfc9bd;       /* borda de campos de formulário sobre o papel */
+  --acento-suave: #fdf0c8;      /* fundo de aviso: o amarelo da marca bem claro */
+  --acento-borda: #f3d77e;
+  --acento-escuro: #5e4a0e;     /* texto sobre o amarelo claro (9:1) */
+  --erro-suave: #f6dcd9;
+  --erro-borda: #e6b1ab;
+  --erro-escuro: #6b1912;
+  --sucesso: #1b8a4c;           /* o mesmo verde do WhatsApp */
+  --sucesso-suave: #dcefe3;
+  --sucesso-borda: #b0d9c0;
+  --sucesso-escuro: #0f4f2b;
+  --menu-painel: #2e2c2d;       /* fundo do menu lateral do painel (grafite um tom abaixo do texto) */
+
+  /* Mesmas cores em "R, G, B": o Bootstrap precisa desse formato para transparências */
+  --texto-rgb: 55, 52, 53;
+  --texto-2-rgb: 91, 88, 86;
+  --texto-3-rgb: 113, 110, 106;
+  --fundo-rgb: 246, 243, 234;
+  --acento-rgb: 249, 196, 38;
+  --erro-rgb: 161, 37, 27;
+  --sucesso-rgb: 27, 138, 76;
+}
