@@ -29,6 +29,7 @@ else
                     <th>Serviço</th>
                     <th>E-mail</th>
                     <th>Mensagem</th>
+                    <th>Respondido</th>
                 </tr>
             </thead>
             <tbody>
@@ -50,6 +51,15 @@ else
                             }
                         </td>
                         <td style="white-space: pre-line; min-width: 16rem;">@pedido.Mensagem</td>
+                        <td class="text-center">
+                            <form method="post" action="admin/simulacoes/respondido" data-enhance>
+                                <AntiforgeryToken />
+                                <input type="hidden" name="id" value="@pedido.Id" />
+                                <input type="hidden" name="pagina" value="@pagina.Pagina" />
+                                <input type="checkbox" class="form-check-input" name="respondido" value="true" checked="@pedido.Respondido"
+                                       autocomplete="off" aria-label="Pedido de @pedido.Nome respondido" onchange="this.form.requestSubmit()" />
+                            </form>
+                        </td>
                     </tr>
                 }
             </tbody>
@@ -85,5 +95,5 @@ else
         pagina = await Pedidos.ListarAsync(Pagina ?? 1);
     }
 
-    private static DateTimeOffset HorarioDeBrasilia(DateTimeOffset utc) => TimeZoneInfo.ConvertTime(utc, Brasilia);
+    internal static DateTimeOffset HorarioDeBrasilia(DateTimeOffset utc) => TimeZoneInfo.ConvertTime(utc, Brasilia);
 }

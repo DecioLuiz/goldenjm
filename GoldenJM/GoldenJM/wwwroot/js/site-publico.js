@@ -28,11 +28,13 @@ function iniciarCine() {
   if (!cine || !canvas || !total) return null;
 
   const ctx = canvas.getContext("2d");
+  const poster = cine.querySelector(".cine-poster");
   const padrao = celular() ? cine.dataset.framesMobile : cine.dataset.framesDesktop;
   const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
   const quadros = new Array(total);
   const momentos = [...cine.querySelectorAll(".momento")];
   const etapas = [...cine.querySelectorAll(".cine-trilho li")];
+  let topo = null; // posição vertical do quadro, definida no CSS do pôster (null = centralizado)
   let alvo = 0, atual = 0, desenhado = -1, ativo = true, timerLote = 0, raf = 0;
 
   const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
@@ -51,7 +53,11 @@ function iniciarCine() {
     const cw = canvas.width, ch = canvas.height;
     const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
     const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+    const y = topo ?? (ch - h) / 2;
+    ctx.drawImage(img, (cw - w) / 2, y, w, h);
+    // Quadro deslocado para cima: prolonga a última linha (fundo liso) até a base da tela
+    const fim = Math.floor(y + h);
+    if (fim < ch) ctx.drawImage(img, 0, img.naturalHeight - 1, img.naturalWidth, 1, (cw - w) / 2, fim, w, ch - fim);
     desenhado = j;
     canvas.classList.add("pronto");
   }
@@ -83,6 +89,8 @@ function iniciarCine() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
+    const y = getComputedStyle(poster).objectPosition.split(" ")[1];
+    topo = y.endsWith("px") ? parseFloat(y) * dpr : null;
     desenhado = -1;
     desenhar(Math.round(atual), true);
   };
@@ -170,6 +178,14 @@ function ligarUmaVez() {
     }
   });
   addEventListener("keydown", (e) => { if (e.key === "Escape") abrirMenu(false); });
+  // Clique duplo no "Quero minha simulação" gravaria o pedido duas vezes.
+  // O botão volta em 10 s para permitir nova tentativa se o envio falhar.
+  document.addEventListener("submit", (e) => {
+    const botao = e.target.matches("#contato form") && e.target.querySelector("[type=submit]");
+    if (!botao) return;
+    botao.disabled = true;
+    setTimeout(() => { botao.disabled = false; }, 10000);
+  });
 }
 
 /* ── Entrada discreta das seções (uma vez) ────────────────────────────── */

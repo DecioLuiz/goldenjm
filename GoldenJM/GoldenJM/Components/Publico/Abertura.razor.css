@@ -49,6 +49,17 @@ html:not(.js) .momento ~ .momento { display: none; }
     transition: opacity var(--medio) var(--ease), transform var(--medio) var(--ease); }
 .js .momento.ativo { opacity: 1; transform: none; pointer-events: auto; }
 
+/* No computador o filme sobe: corta até 200 dos 1080 px do topo dos quadros, para os objetos não
+   caírem no degradê da base. Os 93svh limitam a subida em telas mais altas: o fundo prolongado
+   embaixo do quadro fica sempre escondido pelo degradê. O js/site-publico.js lê esta posição
+   para desenhar o canvas. Para voltar ao enquadramento original, apague este bloco. */
+@media (min-width: 761px) {
+    .cine-poster {
+        --filme-altura: max(56.25vw, 100svh);
+        object-position: 50% max(var(--filme-altura) * -200 / 1080, 93svh - var(--filme-altura));
+    }
+}
+
 /* No celular o filme ocupa o terço de cima; o texto fica embaixo */
 @media (max-width: 760px) {
     .momento { left: var(--gutter); right: var(--gutter); width: auto; top: 50svh; bottom: 0; padding-block: 0 40px; justify-content: center; }

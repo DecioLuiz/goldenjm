@@ -1,7 +1,7 @@
 <Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
     <Found Context="routeData">
         @* Páginas sem @layout próprio usam o layout PÚBLICO.
-           As do painel (Pages/Admin) definem AdminLayout no _Imports.razor da pasta. *@
+           As do painel (no projeto do servidor, Components/Pages/Admin) definem AdminLayout no _Imports.razor da pasta. *@
         <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.PublicLayout)">
             <NotAuthorized>
                 @if (context.User.Identity?.IsAuthenticated == true)

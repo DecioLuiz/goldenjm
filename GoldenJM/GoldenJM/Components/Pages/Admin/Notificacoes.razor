@@ -1,0 +1,49 @@
+@page "/admin/notificacoes"
+@using System.Security.Claims
+@using GoldenJM.Notificacoes
+@inject NotificacaoService Servico
+
+<PageTitle>Notificações · Painel</PageTitle>
+
+<h1>Notificações</h1>
+
+@if (naoLidas is null)
+{
+    <p><em>Carregando...</em></p>
+}
+else if (naoLidas.Count == 0)
+{
+    <p>Nenhuma notificação nova.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var notificacao in naoLidas)
+        {
+            <li class="list-group-item d-flex align-items-center gap-3">
+                <div class="flex-grow-1 text-break">
+                    <a href="@notificacao.Link">@notificacao.Texto</a>
+                    <div class="small text-muted">@PedidosSimulacao.HorarioDeBrasilia(notificacao.CriadaEm).ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+                <form method="post" action="admin/notificacoes/lida" data-enhance>
+                    <AntiforgeryToken />
+                    <input type="hidden" name="id" value="@notificacao.Id" />
+                    <button type="submit" class="btn-close" title="Marcar como lida" aria-label="Marcar como lida: @notificacao.Texto"></button>
+                </form>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private List<Notificacao>? naoLidas;
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Autenticacao { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var usuario = (await Autenticacao).User;
+        naoLidas = await Servico.ListarNaoLidasAsync(usuario.FindFirstValue(ClaimTypes.NameIdentifier)!);
+    }
+}

@@ -1,4 +1,9 @@
-@* Menu lateral do PAINEL ADMINISTRATIVO. *@
+@* Menu lateral do PAINEL ADMINISTRATIVO.
+   OwningComponentBase dá ao menu uma conexão própria com o banco: ele e a página são
+   carregados ao mesmo tempo, e o DbContext não aceita duas consultas simultâneas. *@
+@using System.Security.Claims
+@using GoldenJM.Notificacoes
+@inherits OwningComponentBase<NotificacaoService>
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
@@ -23,20 +28,12 @@
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="admin/counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="admin/weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="admin/auth">
-                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Auth Required
+            <NavLink class="nav-link" href="admin/notificacoes">
+                <span class="bi bi-bell-fill-nav-menu" aria-hidden="true"></span> Notificações
+                @if (naoLidas > 0)
+                {
+                    <span class="contador">@naoLidas<span class="visually-hidden"> não lidas</span></span>
+                }
             </NavLink>
         </div>
 
@@ -64,3 +61,18 @@
         </AuthorizeView>
     </nav>
 </div>
+
+@code {
+    private int naoLidas;
+
+    [CascadingParameter]
+    private Task<AuthenticationState> Autenticacao { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if ((await Autenticacao).User.FindFirstValue(ClaimTypes.NameIdentifier) is { } usuarioId)
+        {
+            naoLidas = await Service.ContarNaoLidasAsync(usuarioId);
+        }
+    }
+}

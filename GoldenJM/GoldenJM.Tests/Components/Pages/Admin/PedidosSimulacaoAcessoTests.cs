@@ -17,7 +17,7 @@ public class PedidosSimulacaoAcessoTests
     private const string NomeDoCliente = "Cliente Confidencial";
 
     /// <summary>Cria o app com um pedido salvo e um usuário (com ou sem o papel Admin).</summary>
-    private static async Task<AppDeTeste> CriarAppAsync(string email, bool admin)
+    internal static async Task<AppDeTeste> CriarAppAsync(string email, bool admin)
     {
         var app = new AppDeTeste();
         using var scope = app.Services.CreateScope();
@@ -41,7 +41,7 @@ public class PedidosSimulacaoAcessoTests
     }
 
     /// <summary>Faz login pela tela de login; o navegador fica com o cookie de sessão.</summary>
-    private static async Task EntrarAsync(HttpClient navegador, string email)
+    internal static async Task EntrarAsync(HttpClient navegador, string email)
     {
         var pagina = new HtmlParser().ParseDocument(await navegador.GetStringAsync("/Account/Login"));
         var form = pagina.QuerySelector("form[method='post'] input[name='_handler'][value='login']")?.ParentElement

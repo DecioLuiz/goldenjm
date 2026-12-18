@@ -1,7 +1,8 @@
-@* Vale para TODAS as páginas do painel que ficam no projeto do SERVIDOR (as que acessam
-   o banco diretamente). Mesmas regras de GoldenJM.Client/Pages/Admin:
-   layout do painel + exigência do papel Admin.
-   ExcludeFromInteractiveRouting: são renderizadas no servidor (não vão para o WebAssembly). *@
+@* Vale para TODAS as páginas do painel:
+   - usam o layout do painel (menu lateral);
+   - exigem usuário logado com o papel Admin;
+   - são renderizadas no servidor (ExcludeFromInteractiveRouting), com acesso direto ao banco.
+   Toda página nova do painel deve ser criada nesta pasta, com rota começando em /admin. *@
 @layout AdminLayout
 @attribute [Authorize(Roles = AppRoles.Admin)]
 @attribute [ExcludeFromInteractiveRouting]

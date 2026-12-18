@@ -1,4 +1,5 @@
 using GoldenJM.Data;
+using GoldenJM.Notificacoes;
 using GoldenJM.Simulacoes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Time.Testing;
@@ -17,7 +18,7 @@ public class PedidoSimulacaoServiceTests
             .UseInMemoryDatabase(Guid.NewGuid().ToString()) // banco novo e vazio para cada teste
             .Options);
 
-    private PedidoSimulacaoService CriarServico() => new(db, relogio);
+    private PedidoSimulacaoService CriarServico() => new(db, relogio, new NotificacaoService(db, relogio));
 
     private static PedidoSimulacaoForm Form(string nome = "Maria") => new()
     {
@@ -71,6 +72,20 @@ public class PedidoSimulacaoServiceTests
 
         await Assert.ThrowsAsync<ArgumentException>(() => CriarServico().RegistrarAsync(form));
         Assert.Empty(db.PedidosSimulacao);
+    }
+
+    [Fact]
+    public async Task MarcarRespondido_MarcaEDesmarca()
+    {
+        var servico = CriarServico();
+        var pedido = await servico.RegistrarAsync(Form());
+        Assert.False(pedido.Respondido);
+
+        await servico.MarcarRespondidoAsync(pedido.Id, true);
+        Assert.True(Assert.Single((await servico.ListarAsync()).Itens).Respondido);
+
+        await servico.MarcarRespondidoAsync(pedido.Id, false);
+        Assert.False(Assert.Single((await servico.ListarAsync()).Itens).Respondido);
     }
 
     [Fact]

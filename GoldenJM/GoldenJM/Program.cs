@@ -1,7 +1,8 @@
-using GoldenJM.Client.Pages;
 using GoldenJM.Components;
 using GoldenJM.Components.Account;
+using GoldenJM.Components.Pages.Admin;
 using GoldenJM.Data;
+using GoldenJM.Notificacoes;
 using GoldenJM.Simulacoes;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -54,6 +55,7 @@ builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSe
 // Pedidos de simulação (formulário da home).
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<PedidoSimulacaoService>();
+builder.Services.AddScoped<NotificacaoService>();
 
 // Limite de envios do formulário público por IP, contra spam e robôs.
 // Vale só para POST na home (o formulário); visitas normais (GET) não são limitadas.
@@ -107,5 +109,8 @@ app.MapRazorComponents<App>()
 
 // Add additional endpoints required by the Identity /Account Razor components.
 app.MapAdditionalIdentityEndpoints();
+
+// Ações dos formulários do painel (marcar como respondido / como lida).
+app.MapAdminEndpoints();
 
 app.Run();

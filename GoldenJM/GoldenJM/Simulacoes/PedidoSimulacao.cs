@@ -20,4 +20,7 @@ public class PedidoSimulacao
 
     /// <summary>Quando o pedido chegou (sempre em UTC).</summary>
     public DateTimeOffset CriadoEm { get; set; }
+
+    /// <summary>Marcado no painel quando a equipe já respondeu o cliente.</summary>
+    public bool Respondido { get; set; }
 }

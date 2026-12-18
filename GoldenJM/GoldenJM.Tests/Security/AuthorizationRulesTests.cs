@@ -45,15 +45,11 @@ public class AuthorizationRulesTests
         Assert.Empty(unprotected);
     }
 
-    // Há páginas do painel nos dois projetos: no Client (WebAssembly) e no servidor
-    // (as que acessam o banco diretamente, como os pedidos de simulação).
-    [Theory]
-    [InlineData("GoldenJM.Client.Pages.Admin")]
-    [InlineData("GoldenJM.Components.Pages.Admin")]
-    public void TodaPaginaDaPastaAdmin_TemRotaComecandoEmAdmin(string adminNamespace)
+    [Fact]
+    public void TodaPaginaDaPastaAdmin_TemRotaComecandoEmAdmin()
     {
         var pagesInAdminFolder = AllPages()
-            .Where(page => page.Namespace == adminNamespace)
+            .Where(page => page.Namespace == "GoldenJM.Components.Pages.Admin")
             .ToList();
 
         Assert.NotEmpty(pagesInAdminFolder);
@@ -68,6 +64,7 @@ public class AuthorizationRulesTests
     [InlineData(typeof(GoldenJM.Components.Account.Pages.Register))]
     [InlineData(typeof(GoldenJM.Components.Account.Pages.RegisterConfirmation))]
     [InlineData(typeof(GoldenJM.Components.Pages.Admin.PedidosSimulacao))] // dados pessoais de clientes
+    [InlineData(typeof(GoldenJM.Components.Pages.Admin.Notificacoes))]
     public void PaginasComDadosSensiveis_ExigemPapelAdmin(Type page)
     {
         Assert.True(RequiresAdmin(page), $"{page.Name} deveria exigir o papel {AppRoles.Admin}.");

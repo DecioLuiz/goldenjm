@@ -1,16 +1,17 @@
 using GoldenJM.Data;
+using GoldenJM.Notificacoes;
 using Microsoft.EntityFrameworkCore;
 
 namespace GoldenJM.Simulacoes;
 
 /// <summary>Grava e consulta os pedidos de simulação.</summary>
-public class PedidoSimulacaoService(ApplicationDbContext db, TimeProvider relogio)
+public class PedidoSimulacaoService(ApplicationDbContext db, TimeProvider relogio, NotificacaoService notificacoes)
 {
     public const int TamanhoPaginaPadrao = 50;
 
     /// <summary>
     /// Salva um pedido JÁ VALIDADO. Os textos são aparados e o telefone é
-    /// guardado só com dígitos.
+    /// guardado só com dígitos. Os administradores recebem uma notificação.
     /// </summary>
     public async Task<PedidoSimulacao> RegistrarAsync(PedidoSimulacaoForm form, CancellationToken cancellationToken = default)
     {
@@ -28,6 +29,7 @@ public class PedidoSimulacaoService(ApplicationDbContext db, TimeProvider relogi
         };
 
         db.PedidosSimulacao.Add(pedido);
+        await notificacoes.AdicionarParaAdminsAsync($"Novo pedido de simulação de {pedido.Nome}", "admin/simulacoes", cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
         return pedido;
     }
@@ -48,6 +50,15 @@ public class PedidoSimulacaoService(ApplicationDbContext db, TimeProvider relogi
             .ToListAsync(cancellationToken);
 
         return new PaginaDePedidos(itens, pagina, tamanhoPagina, total);
+    }
+
+    public async Task MarcarRespondidoAsync(int id, bool respondido)
+    {
+        if (await db.PedidosSimulacao.FindAsync(id) is { } pedido)
+        {
+            pedido.Respondido = respondido;
+            await db.SaveChangesAsync();
+        }
     }
 
     private static string? VazioParaNulo(string? texto) =>
